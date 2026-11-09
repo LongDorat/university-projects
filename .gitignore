@@ -3,3 +3,5 @@
 # Build paths
 build/*
 bin/*
+# MongoDB data
+**/data/db/*
