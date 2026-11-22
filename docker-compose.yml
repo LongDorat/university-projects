@@ -6,6 +6,7 @@ services:
       - "27017:27017"
     volumes:
       - ./data/db:/data/db
+      - ./NoSQL/documents:/documents
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
