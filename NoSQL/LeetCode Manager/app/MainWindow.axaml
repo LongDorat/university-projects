@@ -36,8 +36,10 @@
                     BorderThickness="1"
                     CornerRadius="4">
                     <ListBox
+                        x:Name="ConnectionsListBox"
                         MaxHeight="240"
-                        ItemsSource="{Binding Connections}">
+                        ItemsSource="{Binding Connections}"
+                        SelectionChanged="ConnectionsListBox_SelectionChanged">
                         <ListBox.Styles>
                             <Style Selector="ListBoxItem">
                                 <Setter Property="HorizontalContentAlignment" Value="Stretch" />

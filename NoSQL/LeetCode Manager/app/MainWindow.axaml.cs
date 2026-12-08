@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
 using LeetcodeManager.Models;
@@ -26,6 +27,29 @@ public partial class MainWindow : Window
     }
 
     public ObservableCollection<Connection> Connections { get; private set; } = [];
+
+    private void ConnectionsListBox_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+    {
+        if (ConnectionsListBox.SelectedItem is not Connection connection)
+        {
+            return;
+        }
+
+        ConnectionsListBox.SelectedItem = null;
+
+        if (Application.Current is not App app)
+        {
+            return;
+        }
+
+        var preview = new PreviewConnection(connection, _store);
+        preview.ReturnRequested += (_, _) =>
+        {
+            app.NavigateBack();
+            preview.Dispose();
+        };
+        app.NavigateTo(preview);
+    }
 
     private async void NewConnectionButton_Click(object? sender, RoutedEventArgs e)
     {
