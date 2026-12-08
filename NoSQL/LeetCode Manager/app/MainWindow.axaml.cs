@@ -1,5 +1,6 @@
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Interactivity;
@@ -42,7 +43,17 @@ public partial class MainWindow : Window
             return;
         }
 
-        var preview = new PreviewConnection(connection, _store);
+        PreviewConnection preview;
+        try
+        {
+            preview = new PreviewConnection(connection, _store);
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError($"Failed to open connection preview: {ex}");
+            return;
+        }
+
         preview.ReturnRequested += (_, _) =>
         {
             app.NavigateBack();
