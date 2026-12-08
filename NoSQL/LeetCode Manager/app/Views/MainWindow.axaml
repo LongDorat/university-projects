@@ -5,8 +5,8 @@
         xmlns:local="using:LeetcodeManager"
         xmlns:models="using:LeetcodeManager.Models"
         mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
-        x:Class="LeetcodeManager.MainWindow"
-        x:DataType="local:MainWindow"
+        x:Class="LeetcodeManager.Views.MainWindow"
+        x:DataType="local:Views.MainWindow"
         Title="LeetCode Manager">
 
     <Panel>

@@ -6,9 +6,8 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using LeetcodeManager.Models;
 using LeetcodeManager.Services;
-using LeetcodeManager.Views;
 
-namespace LeetcodeManager;
+namespace LeetcodeManager.Views;
 
 public partial class MainWindow : Window
 {
