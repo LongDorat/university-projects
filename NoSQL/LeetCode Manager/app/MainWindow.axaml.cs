@@ -51,30 +51,26 @@ public partial class MainWindow : Window
         app.NavigateTo(preview);
     }
 
-    private async void NewConnectionButton_Click(object? sender, RoutedEventArgs e)
+    private void NewConnectionButton_Click(object? sender, RoutedEventArgs e)
     {
-        var dialog = CreateDialog("New Connection");
         var view = new NewConnection();
         view.Saved += (_, connection) =>
         {
             Connections.Add(connection);
             _store?.Save(Connections);
-            dialog.Close();
+            CloseConnectionOverlay();
         };
-        view.Cancelled += (_, _) => dialog.Close();
-        dialog.Content = view;
-
-        await dialog.ShowDialog(this);
+        view.Cancelled += (_, _) => CloseConnectionOverlay();
+        ShowConnectionOverlay(view);
     }
 
-    private async void EditButton_Click(object? sender, RoutedEventArgs e)
+    private void EditButton_Click(object? sender, RoutedEventArgs e)
     {
         if (sender is not Button { DataContext: Connection existing })
         {
             return;
         }
 
-        var dialog = CreateDialog("Edit Connection");
         var view = new NewConnection(existing);
         view.Saved += (_, updated) =>
         {
@@ -85,12 +81,10 @@ public partial class MainWindow : Window
                 _store?.Save(Connections);
             }
 
-            dialog.Close();
+            CloseConnectionOverlay();
         };
-        view.Cancelled += (_, _) => dialog.Close();
-        dialog.Content = view;
-
-        await dialog.ShowDialog(this);
+        view.Cancelled += (_, _) => CloseConnectionOverlay();
+        ShowConnectionOverlay(view);
     }
 
     private void DeleteButton_Click(object? sender, RoutedEventArgs e)
@@ -104,13 +98,15 @@ public partial class MainWindow : Window
         _store?.Save(Connections);
     }
 
-    private static Window CreateDialog(string title) => new()
+    private void ShowConnectionOverlay(NewConnection view)
     {
-        Title = title,
-        Width = 420,
-        CanResize = false,
-        SizeToContent = SizeToContent.Height,
-        WindowStartupLocation = WindowStartupLocation.CenterOwner,
-        ShowInTaskbar = false,
-    };
+        ConnectionOverlayHost.Content = view;
+        ConnectionOverlay.IsVisible = true;
+    }
+
+    private void CloseConnectionOverlay()
+    {
+        ConnectionOverlay.IsVisible = false;
+        ConnectionOverlayHost.Content = null;
+    }
 }
