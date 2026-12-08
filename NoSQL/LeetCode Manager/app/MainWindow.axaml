@@ -1,0 +1,82 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:LeetcodeManager"
+        xmlns:models="using:LeetcodeManager.Models"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="LeetcodeManager.MainWindow"
+        x:DataType="local:MainWindow"
+        Title="LeetCode Manager">
+    
+    <Grid
+        ColumnDefinitions="*, Auto, *"
+        RowDefinitions="*, Auto, *">
+
+        <Grid
+            x:Name="DatabaseConnectionGrid"
+            Grid.Column="1"
+            Grid.Row="1"
+            Width="480"
+            RowDefinitions="Auto, *, Auto">
+
+            <TextBlock
+                Grid.Row="0"
+                Margin="0,0,0,16"
+                HorizontalAlignment="Center"
+                FontSize="24"
+                FontWeight="SemiBold"
+                Text="Welcome to LeetCode Manager" />
+
+            <StackPanel Grid.Row="1" Spacing="8">
+                <TextBlock FontWeight="SemiBold" Text="Connections" />
+
+                <Border
+                    BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                    BorderThickness="1"
+                    CornerRadius="4">
+                    <ListBox
+                        MaxHeight="240"
+                        ItemsSource="{Binding Connections}">
+                        <ListBox.Styles>
+                            <Style Selector="ListBoxItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                            </Style>
+                        </ListBox.Styles>
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:Connection">
+                                <Grid ColumnDefinitions="*, Auto, Auto">
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        VerticalAlignment="Center"
+                                        Text="{Binding Url}"
+                                        TextTrimming="CharacterEllipsis" />
+                                    <Button
+                                        Grid.Column="1"
+                                        Margin="8,0,0,0"
+                                        Click="EditButton_Click"
+                                        Content="Edit" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Margin="8,0,0,0"
+                                        Click="DeleteButton_Click"
+                                        Content="Delete" />
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Border>
+            </StackPanel>
+
+            <Button
+                Grid.Row="2"
+                Margin="0,16,0,0"
+                HorizontalAlignment="Stretch"
+                Click="NewConnectionButton_Click"
+                Content="New Connection"
+                HorizontalContentAlignment="Center" />
+        </Grid>
+
+    </Grid>
+
+</Window>
