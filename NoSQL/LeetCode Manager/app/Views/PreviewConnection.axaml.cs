@@ -13,6 +13,7 @@ namespace LeetcodeManager.Views;
 public partial class PreviewConnection : UserControl, IDisposable
 {
     private IDatabaseService? _database;
+    private bool _checkingServer;
     private bool _disposed;
     private bool _loaded;
 
@@ -46,7 +47,17 @@ public partial class PreviewConnection : UserControl, IDisposable
         }
 
         _loaded = true;
-        await LoadAsync(SearchBox.Text);
+        await CheckServerAsync();
+    }
+
+    private async void OfflineRefreshButton_Click(object? sender, RoutedEventArgs e)
+    {
+        await CheckServerAsync();
+    }
+
+    private void OfflineReturnButton_Click(object? sender, RoutedEventArgs e)
+    {
+        ReturnRequested?.Invoke(this, EventArgs.Empty);
     }
 
     private async void SearchButton_Click(object? sender, RoutedEventArgs e)
@@ -106,6 +117,43 @@ public partial class PreviewConnection : UserControl, IDisposable
         }
 
         return _database;
+    }
+
+    private async Task CheckServerAsync()
+    {
+        if (_checkingServer)
+        {
+            return;
+        }
+
+        _checkingServer = true;
+        OfflineRefreshButton.IsEnabled = false;
+        OfflineRefreshButton.Content = "Checking...";
+
+        try
+        {
+            var database = GetDatabase();
+
+            if (database is not null && await database.HealthCheckAsync())
+            {
+                ServerOfflineOverlay.IsVisible = false;
+                await LoadAsync(SearchBox.Text);
+                return;
+            }
+
+            ServerOfflineOverlay.IsVisible = true;
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError($"Server health check failed: {ex}");
+            ServerOfflineOverlay.IsVisible = true;
+        }
+        finally
+        {
+            OfflineRefreshButton.Content = "Refresh";
+            OfflineRefreshButton.IsEnabled = true;
+            _checkingServer = false;
+        }
     }
 
     private async Task LoadAsync(string? query)

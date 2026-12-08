@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
@@ -14,12 +15,35 @@ public sealed class MongoDatabase : IDatabaseService
 {
     private const string DatabaseName = "leetcode_manager";
 
+    private readonly IMongoDatabase _database;
     private readonly IMongoCollection<Problem> _problems;
 
     public MongoDatabase(Connection connection)
     {
-        var client = new MongoClient(BuildConnectionString(connection));
-        _problems = client.GetDatabase(DatabaseName).GetCollection<Problem>("problems");
+        var settings = MongoClientSettings.FromConnectionString(BuildConnectionString(connection));
+        settings.ServerSelectionTimeout = TimeSpan.FromSeconds(5);
+        settings.ConnectTimeout = TimeSpan.FromSeconds(5);
+
+        var client = new MongoClient(settings);
+        _database = client.GetDatabase(DatabaseName);
+        _problems = _database.GetCollection<Problem>("problems");
+    }
+
+    public async Task<bool> HealthCheckAsync(CancellationToken cancellationToken = default)
+    {
+        try
+        {
+            await _database.RunCommandAsync<BsonDocument>(
+                new BsonDocument("ping", 1),
+                cancellationToken: cancellationToken);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            Trace.TraceError($"Database health check failed: {ex}");
+            return false;
+        }
     }
 
     public async Task<IReadOnlyList<Problem>> GetAllAsync(CancellationToken cancellationToken = default)

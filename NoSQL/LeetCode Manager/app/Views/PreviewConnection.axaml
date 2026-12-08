@@ -82,6 +82,46 @@
         </Grid>
 
         <Grid
+            x:Name="ServerOfflineOverlay"
+            Background="#80000000"
+            IsVisible="False">
+            <Border
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Width="360"
+                Padding="24"
+                Background="{DynamicResource SystemControlBackgroundAltHighBrush}"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseMediumLowBrush}"
+                BorderThickness="1"
+                CornerRadius="8">
+                <StackPanel Spacing="16">
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        FontSize="18"
+                        FontWeight="SemiBold"
+                        Text="Server is not online" />
+                    <TextBlock
+                        HorizontalAlignment="Center"
+                        Text="Unable to reach the database. Check that the server is running, then try again."
+                        TextAlignment="Center"
+                        TextWrapping="Wrap" />
+                    <StackPanel
+                        HorizontalAlignment="Center"
+                        Orientation="Horizontal"
+                        Spacing="8">
+                        <Button
+                            Click="OfflineReturnButton_Click"
+                            Content="Return" />
+                        <Button
+                            x:Name="OfflineRefreshButton"
+                            Click="OfflineRefreshButton_Click"
+                            Content="Refresh" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <Grid
             x:Name="ProblemOverlay"
             Background="#80000000"
             IsVisible="False">

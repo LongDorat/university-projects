@@ -7,6 +7,8 @@ namespace LeetcodeManager.Services;
 
 public interface IDatabaseService
 {
+    Task<bool> HealthCheckAsync(CancellationToken cancellationToken = default);
+
     Task<IReadOnlyList<Problem>> GetAllAsync(CancellationToken cancellationToken = default);
 
     Task<IReadOnlyList<Problem>> SearchAsync(string query, CancellationToken cancellationToken = default);
